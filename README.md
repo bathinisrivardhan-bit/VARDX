@@ -1,56 +1,34 @@
-# Welcome to your Expo app 👋
+# VARDX
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+VARDX is a mobile-first personal fitness tracker for iOS and Android. It also runs in a browser for walkthroughs.
 
-## Get started
+## Run locally
 
-1. Install dependencies
+Install Node.js, then run the following from this folder.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open the QR code in a supported Expo Go client, or press `a` for an Android emulator, `i` for an iOS simulator, or `w` for the web preview. The project uses Expo SDK 57. A device requires a compatible Expo client or an SDK 57 development build. For web alone, use `npm run web`.
 
-### Other setup steps
+## Interview walkthrough
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Set up a local profile and review its estimated targets and weekly workout plan.
+2. On Home, log water and watch the goal meter and VARDX Score update.
+3. Start a workout, log a set, use the rest timer, then finish the session.
+4. In Nutrition, log a food and see the calorie and protein totals update.
+5. Log a weight in Progress and switch the chart to view a different metric.
+6. Reopen VARDX to see the saved entries. Export them from Profile if needed.
 
-## Learn more
+## How it works
 
-To learn more about developing your project with Expo, look at the following resources:
+- Expo Router uses files in `src/app` for navigation. Phone layouts use a bottom tab bar.
+- `src/state/fitness-store.tsx` owns the on-device profile and dated records. AsyncStorage saves entries, and the dashboard filters them by the current local date.
+- `src/services/fitness.ts` contains the estimated targets, weekly plan, and exercise catalog. `src/services/scoring.ts` contains VARDX Score and streak logic.
+- The UI shares tokens and components. Reanimated drives screen reveals, press feedback, chart transitions, and progress indicators with system Reduce Motion support.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+This edition uses a single on-device profile. Cloud accounts, sync, AI nutrition analysis, competitions, reminders, and photo storage are roadmap features.
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Welcome screen photo from [Unsplash](https://images.unsplash.com/photo-1534438327276-14e5300c3a48).

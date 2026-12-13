@@ -1,14 +1,53 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
-
 @import "nativewind/theme";
+
+@theme inline {
+  --color-background: var(--vardx-background);
+  --color-surface: var(--vardx-surface);
+  --color-surfaceSecondary: var(--vardx-surface-secondary);
+  --color-border: var(--vardx-border);
+  --color-borderStrong: var(--vardx-border-strong);
+  --color-textPrimary: var(--vardx-text-primary);
+  --color-textSecondary: var(--vardx-text-secondary);
+  --color-accent: var(--vardx-accent);
+  --color-onAccent: var(--vardx-on-accent);
+  --color-accentText: var(--vardx-accent-text);
+  --color-success: var(--vardx-success);
+  --color-warning: var(--vardx-warning);
+  --color-danger: var(--vardx-danger);
+  --radius-chip: 10px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+}
 :root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --vardx-background: #FFFFFF;
+  --vardx-surface: #FAFAF9;
+  --vardx-surface-secondary: #F4F6F5;
+  --vardx-border: #E2E7E4;
+  --vardx-border-strong: #6B7280;
+  --vardx-text-primary: #0B0D0C;
+  --vardx-text-secondary: #5C6661;
+  --vardx-accent: #C6F24E;
+  --vardx-on-accent: #0B0D0C;
+  --vardx-accent-text: #5A7011;
+  --vardx-success: #15803D;
+  --vardx-warning: #B45309;
+  --vardx-danger: #DC2626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vardx-background: #0B0D0C;
+    --vardx-surface: #141816;
+    --vardx-surface-secondary: #1C221F;
+    --vardx-border: #2A322E;
+    --vardx-border-strong: #6B7280;
+    --vardx-text-primary: #F2F5F3;
+    --vardx-text-secondary: #9AA5A0;
+    --vardx-accent-text: #C6F24E;
+    --vardx-success: #4ADE80;
+    --vardx-warning: #FBBF24;
+    --vardx-danger: #F87171;
+  }
 }
