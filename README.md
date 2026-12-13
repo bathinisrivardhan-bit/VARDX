@@ -11,7 +11,7 @@ npm ci
 npm start
 ```
 
-Open the QR code in a supported Expo Go client, or press `a` for an Android emulator, `i` for an iOS simulator, or `w` for the web preview. The project uses Expo SDK 57. A device requires a compatible Expo client or an SDK 57 development build. For web alone, use `npm run web`.
+Open the QR code in a supported Expo Go client, or press `a` for an Android emulator, `i` for an iOS simulator, or `w` for the web preview. The project uses Expo SDK 58. A device requires a compatible Expo client or an SDK 58 development build. For web alone, use `npm run web`.
 
 ## Interview walkthrough
 
